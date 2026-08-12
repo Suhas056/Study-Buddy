@@ -11,7 +11,32 @@ class ChatMessage {
 }
 
 final List<ChatMessage> mockMessages = [
-  ChatMessage(text: 'Hello! How can I help you study today?', isMe: false, timestamp: DateTime.now().subtract(const Duration(minutes: 5))),
-  ChatMessage(text: 'Can you explain the Pythagorean theorem?', isMe: true, timestamp: DateTime.now().subtract(const Duration(minutes: 4))),
-  ChatMessage(text: 'Sure! In a right-angled triangle, the square of the hypotenuse is equal to the sum of the squares of the other two sides: a² + b² = c².', isMe: false, timestamp: DateTime.now().subtract(const Duration(minutes: 3))),
+  ChatMessage(
+    text: r'''Let's break down DNF and PDNF step-by-step.
+
+## The Basics: What is DNF?
+
+DNF stands for Disjunctive Normal Form.
+
+- Disjunction = OR
+- Conjunction = AND
+
+A formula is in DNF if it is an OR of ANDs.
+
+Example:
+
+$$
+(A \land B) \lor (\neg A \land C)
+$$
+
+Another example:
+
+$$
+(A \lor B) \land C
+$$
+
+Make sure both equations render as mathematical notation rather than raw LaTeX.''',
+    isMe: false,
+    timestamp: DateTime.now(),
+  ),
 ];

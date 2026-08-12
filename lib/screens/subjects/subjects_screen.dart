@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../widgets/subject_card.dart';
-import '../models/subject.dart';
+import '../../theme/app_theme.dart';
+import '../../widgets/subjects/subject_card.dart';
+import '../../models/subject.dart';
 
 class SubjectsScreen extends StatelessWidget {
   const SubjectsScreen({super.key});
@@ -9,10 +10,11 @@ class SubjectsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My Subjects'),
+        title: const Text('MY SUBJECTS', style: TextStyle(letterSpacing: 1.5)),
+        backgroundColor: AppTheme.background,
       ),
       body: GridView.builder(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
           crossAxisSpacing: 16,
@@ -24,7 +26,10 @@ class SubjectsScreen extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {},
-        child: const Icon(Icons.add),
+        backgroundColor: AppTheme.primary,
+        foregroundColor: Colors.black,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        child: const Icon(Icons.add_rounded),
       ),
     );
   }
