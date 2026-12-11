@@ -37,6 +37,37 @@ The app initializes Flutter bindings, initializes Firebase using generated platf
 
 > App Check is configured with debug providers in the current code. Use the appropriate provider configuration before deploying a production build.
 
+## Feature Status
+
+| Area | Present in repository | Integration status |
+|---|---|---|
+| Splash and sign-in/sign-up screens | Flutter screens and auth service | Firebase-backed; configure your own Firebase project |
+| AI tutor chat | `AIService` with chat session | Uses Firebase AI / Google AI; requires service setup and network |
+| Study material PDF utilities | Download, extract text, open, and delete helpers | Implemented service layer; app workflow may still be evolving |
+| VTOP student/subject/material interface | Abstract service plus `MockVtopService` | **Mock data only**; no authenticated live VTOP connection is represented |
+| Progress, profile, subjects, home | Screen and widget structure | Prototype UI; verify each screen's data wiring before treating it as production functionality |
+| Quizzes, flashcards, personalized plans | Product direction | Not claimed as fully implemented in this repository |
+
+## Try the Prototype
+
+Once Firebase configuration is in place and the app is running:
+
+1. Launch the app and inspect the animated splash/auth entry flow.
+2. Configure and test Firebase authentication with your own project.
+3. Explore the subject, profile, progress, AI, and VTOP-oriented screens.
+4. Treat the VTOP content as mock/sample data unless you replace the mock service with a real, authorized integration.
+
+## Quality Checks
+
+From the project root, run:
+
+```bash
+flutter analyze
+flutter test
+```
+
+The widget smoke test checks that the app builds its branded splash screen. It does not validate Firebase credentials, live AI requests, or a real VTOP integration.
+
 ## Project Direction
 
 The intended learning experience includes AI-assisted study workflows such as working with learning materials, summaries, quizzes, flashcards, and study planning. These are project goals—not a claim that every feature or live integration is currently complete.
